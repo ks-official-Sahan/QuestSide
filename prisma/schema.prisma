@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Tenant {
+  VALOREM_DISTRESS
+  QUESTSIDE
+}
+
+model ContentBlock {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @default(QUESTSIDE)
+  slug      String   @unique
+  title     String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @default(QUESTSIDE)
+  slug        String   @unique
+  title       String
+  category    String
+  excerpt     String   @db.Text
+  content     String   @db.Text
+  author      String
+  readTime    String
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @default(QUESTSIDE)
+  slug        String   @unique
+  title       String
+  location    String
+  category    String
+  price       Float
+  beds        Int
+  baths       Int
+  area        Float
+  status      String
+  type        String
+  image       String
+  description String?  @db.Text
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @default(QUESTSIDE)
+  url       String
+  altText   String?
+  fileType  String
+  fileSize  Int?
+  createdAt DateTime @default(now())
+}
+
+model FeedItem {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @default(QUESTSIDE)
+  title     String
+  link      String
+  pubDate   DateTime @default(now())
+  summary   String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @default(QUESTSIDE)
+  action    String
+  details   String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model SyncQueue {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @default(QUESTSIDE)
+  status    String   @default("PENDING")
+  payload   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

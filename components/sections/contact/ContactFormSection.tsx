@@ -1,0 +1,183 @@
+"use client";
+
+import React, { useState } from "react";
+import { COMPANY } from "@/lib/constants/company";
+import { Button } from "@/components/ui/Button";
+import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+
+export function ContactFormSection() {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setSubmitted(true);
+    }, 1000);
+  };
+
+  return (
+    <section id="contact" className="py-28 md:py-36 px-4 md:px-8 max-w-screen-2xl mx-auto border-t border-white/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        {/* Left Column: HQ Details & SLA Info (5 Cols) */}
+        <div className="lg:col-span-5 space-y-8">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#C5A059] text-[11px] font-semibold uppercase tracking-[0.2em]">
+              <span>DIRECT CONSULTATION & HOTLINE</span>
+            </div>
+
+            <h2 className="text-3xl md:text-5xl font-headline font-bold tracking-tight text-white leading-tight">
+              Request Landlord Advisory or <span className="italic font-display font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] via-[#F5F0E8] to-[#C5A059]">Portfolio Audit.</span>
+            </h2>
+
+            <p className="text-white/70 text-base font-body leading-relaxed">
+              Connect directly with QuestSide senior advisors for landlord representation, property management enrolment, or off-plan acquisitions.
+            </p>
+          </div>
+
+          {/* Contact Details Cards */}
+          <div className="space-y-4">
+            <div className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shrink-0">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-headline font-bold uppercase text-white">24/7 SLA Emergency Dispatcher</div>
+                <a href={`tel:${COMPANY.contact.emergency_hotline}`} className="text-sm font-mono text-[#C5A059] font-bold hover:underline">
+                  {COMPANY.contact.emergency_hotline}
+                </a>
+                <div className="text-[11px] text-white/50">Office Line: {COMPANY.contact.phone_office}</div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shrink-0">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-headline font-bold uppercase text-white">Official Email Address</div>
+                <a href={`mailto:${COMPANY.contact.email}`} className="text-sm font-mono text-[#C5A059] font-bold hover:underline">
+                  {COMPANY.contact.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-headline font-bold uppercase text-white">Abu Dhabi Headquarters</div>
+                <div className="text-xs font-body text-white/70 leading-relaxed">
+                  {COMPANY.location.address}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Interactive Form (7 Cols) */}
+        <div className="lg:col-span-7">
+          <div className="double-bezel-outer">
+            <div className="double-bezel-inner space-y-6">
+              
+              {submitted ? (
+                <div className="py-16 text-center space-y-4">
+                  <CheckCircle2 className="w-16 h-16 text-[#C5A059] mx-auto animate-bounce" />
+                  <h3 className="text-2xl font-headline font-bold text-white">Inquiry Received</h3>
+                  <p className="text-white/70 text-sm max-w-md mx-auto">
+                    Thank you. A senior QuestSide advisor will contact you within 15 minutes.
+                  </p>
+                  <Button onClick={() => setSubmitted(false)} size="md" variant="outline" className="mt-4">
+                    Send Another Message
+                  </Button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-headline font-bold text-white">Privileged Inquiry Form</h3>
+                    <p className="text-xs text-white/50">All communications are strictly confidential under UAE data privacy regulations.</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Tariq Al-Mansoori"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                        Phone / WhatsApp *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+971 50 000 0000"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                        Email Address *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="name@company.com"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                        Service Interest *
+                      </label>
+                      <select className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all cursor-pointer">
+                        <option value="property-management">Property Management & Landlord SLA</option>
+                        <option value="residential-buy">Buying Luxury Property (Saadiyat / Yas)</option>
+                        <option value="residential-sell">Selling Property</option>
+                        <option value="commercial">Commercial & Retail Leasing</option>
+                        <option value="consultancy">Investment & Golden Visa</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                      Message / Property Requirements
+                    </label>
+                    <textarea
+                      rows={4}
+                      placeholder="Tell us about your property goals, villa location, or management requirements..."
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all resize-none"
+                    ></textarea>
+                  </div>
+
+                  <Button type="submit" loading={loading} size="lg" className="w-full flex items-center justify-center gap-3">
+                    <span>Submit Inquiry</span>
+                    <Send className="w-4 h-4 text-black" />
+                  </Button>
+                </form>
+              )}
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
