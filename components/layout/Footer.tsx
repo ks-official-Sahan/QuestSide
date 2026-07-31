@@ -142,7 +142,7 @@ export function Footer() {
         {/* Bottom Sub-Footer */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-white/40">
           <div>
-            © {new Date().getFullYear()} {COMPANY.name} ({COMPANY.parentCompany.name}). All Rights Reserved.
+            © 2026 {COMPANY.name} ({COMPANY.parentCompany.name}). All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-6">

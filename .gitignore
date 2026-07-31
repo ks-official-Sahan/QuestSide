@@ -13,4 +13,5 @@ tsconfig.tsbuildinfo
 .vercel
 .env*.local
 *.zip
+scratch/
 docs/

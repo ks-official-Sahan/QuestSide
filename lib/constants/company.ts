@@ -50,7 +50,7 @@ export const COMPANY = {
     phone_primary: "+971 50 888 9477",
     phone_office: "+971 4 337 8040",
     emergency_hotline: "+971 50 888 9477",
-    email: "info@questside.ae",
+    email: "info@valoremrealestate.ae",
     ccEmail: "info@valoremrealestate.ae",
     website: "https://questside.ae",
   },
@@ -85,6 +85,7 @@ export const COMPANY = {
   services: [
     {
       id: "landlord-representation",
+      slug: "landlord-representation",
       title: "Landlord Representation & Advisory",
       shortDescription: "Institutional advocacy for property owners maximizing occupancy and yield.",
       fullDescription: "End-to-end representation for Abu Dhabi property owners. We manage lease negotiations, tenant vetting, legal Tawtheeq contracts, and rental yield optimization across Saadiyat and Yas Island.",
@@ -92,6 +93,7 @@ export const COMPANY = {
     },
     {
       id: "property-management",
+      slug: "property-management",
       title: "24/7 SLA Property Management",
       shortDescription: "Under 15-minute emergency response dispatcher with full facility upkeep.",
       fullDescription: "Around-the-clock property management protecting structural and operational integrity. Guaranteed 15-minute dispatcher SLA, preventative maintenance schedules, and itemized ledger accounting.",
@@ -99,6 +101,7 @@ export const COMPANY = {
     },
     {
       id: "residential-brokerage",
+      slug: "residential-brokerage",
       title: "Residential Sales & Leasing",
       shortDescription: "Exclusive waterfront villas, penthouses, and luxury townhouses.",
       fullDescription: "Curated sales and leasing portfolios across Saadiyat Lagoons, Noya Yas Island, Reem Hills, and Al Raha Beach. Direct developer access and off-plan allocation.",
@@ -106,6 +109,7 @@ export const COMPANY = {
     },
     {
       id: "commercial-leasing",
+      slug: "commercial-leasing",
       title: "Commercial & Office Leasing",
       shortDescription: "Prime office floors and retail assets in Abu Dhabi financial enclaves.",
       fullDescription: "Strategic corporate office acquisition and commercial retail leasing along Corniche Road and Al Reem Island financial towers.",
@@ -113,6 +117,7 @@ export const COMPANY = {
     },
     {
       id: "asset-valuation",
+      slug: "asset-valuation",
       title: "Asset Valuation & Snagging Audits",
       shortDescription: "Comprehensive structural condition surveys and architectural audits.",
       fullDescription: "Detailed pre-handover architectural snagging, structural integrity audits, and official bank valuation reporting for high-net-worth investors.",
@@ -120,6 +125,7 @@ export const COMPANY = {
     },
     {
       id: "golden-visa-advisory",
+      slug: "golden-visa-advisory",
       title: "Golden Visa & Investment Advisory",
       shortDescription: "10-year UAE Golden Visa structuring for real estate investors.",
       fullDescription: "Guaranteed advisory for real estate investments exceeding AED 2M. Complete legal assistance with DED, DMT, and immigration authorities.",

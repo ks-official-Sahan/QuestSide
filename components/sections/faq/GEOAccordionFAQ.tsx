@@ -75,7 +75,9 @@ export function GEOAccordionFAQ() {
               <div className="double-bezel-inner space-y-0 p-4 md:p-6">
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between gap-4 text-left py-2 focus:outline-none cursor-pointer group"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
+                  className="w-full flex items-center justify-between gap-4 text-left py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-lg cursor-pointer group"
                 >
                   <div className="flex items-center gap-3">
                     <HelpCircle className="w-5 h-5 text-[#C5A059] shrink-0" />
@@ -91,7 +93,10 @@ export function GEOAccordionFAQ() {
                 </button>
 
                 {isOpen && (
-                  <div className="pt-4 mt-4 border-t border-white/10 text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8">
+                  <div
+                    id={`faq-answer-${idx}`}
+                    className="pt-4 mt-4 border-t border-white/10 text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8"
+                  >
                     {faq.answer}
                   </div>
                 )}

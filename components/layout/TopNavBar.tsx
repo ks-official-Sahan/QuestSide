@@ -54,7 +54,7 @@ export function TopNavBar() {
         animate={hidden ? "hidden" : "visible"}
         transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
         data-navbar
-        className="fixed w-full z-50 transition-all duration-300 top-12 md:top-14"
+        className="fixed w-full z-50 transition-all duration-300 top-10 md:top-11"
       >
         <div className="flex items-center justify-between w-[94%] max-w-screen-2xl mx-auto relative gap-2">
 
@@ -76,8 +76,7 @@ export function TopNavBar() {
               <NavItem href="/about" className="px-3 xl:px-4">About</NavItem>
               <NavItem href="/services" className="px-3 xl:px-4">Services</NavItem>
               <NavItem href="/properties" className="px-3 xl:px-4">Properties</NavItem>
-              <NavItem href="/projects" className="px-3 xl:px-4">Projects</NavItem>
-              <NavItem href="/blog" className="px-3 xl:px-4">Insights</NavItem>
+              <NavItem href="/contact" className="px-3 xl:px-4">Contact</NavItem>
             </motion.div>
           </div>
 

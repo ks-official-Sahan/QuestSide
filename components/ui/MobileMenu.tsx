@@ -46,8 +46,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <NavItem href="/about" onClick={onClose} className="text-lg py-3">About</NavItem>
             <NavItem href="/services" onClick={onClose} className="text-lg py-3">Services</NavItem>
             <NavItem href="/properties" onClick={onClose} className="text-lg py-3">Properties</NavItem>
-            <NavItem href="/projects" onClick={onClose} className="text-lg py-3">Projects</NavItem>
-            <NavItem href="/blog" onClick={onClose} className="text-lg py-3">Insights</NavItem>
             <NavItem href="/contact" onClick={onClose} className="text-lg py-3">Contact</NavItem>
           </div>
 

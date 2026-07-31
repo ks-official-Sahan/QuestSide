@@ -55,42 +55,45 @@ export function ServicesBentoGrid() {
           const IconComponent = iconMap[service.icon as keyof typeof iconMap] || Home;
 
           return (
-            <div
+            <Link
               key={service.id}
-              className="service-card double-bezel-outer group hover:-translate-y-1.5 transition-all duration-300"
+              href={`/services/${service.slug}`}
+              className="block group"
             >
-              <div className="double-bezel-inner h-full flex flex-col justify-between space-y-6">
-                
-                {/* Icon & Index */}
-                <div className="flex items-center justify-between">
-                  <div className="w-14 h-14 rounded-2xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shadow-lg group-hover:bg-[#C5A059] group-hover:text-black transition-colors duration-300">
-                    <IconComponent className="w-7 h-7" />
+              <div className="service-card double-bezel-outer group-hover:-translate-y-1.5 transition-all duration-300">
+                <div className="double-bezel-inner h-full flex flex-col justify-between space-y-6">
+                  
+                  {/* Icon & Index */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-14 h-14 rounded-2xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shadow-lg group-hover:bg-[#C5A059] group-hover:text-black transition-colors duration-300">
+                      <IconComponent className="w-7 h-7" />
+                    </div>
+                    <span className="text-xs font-mono font-bold text-[#C5A059]">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#C5A059]">
-                    0{idx + 1}
-                  </span>
-                </div>
 
-                {/* Title & Description */}
-                <div className="space-y-3">
-                  <h3 className="text-xl font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-white/70 font-body text-xs md:text-sm leading-relaxed">
-                    {service.fullDescription}
-                  </p>
-                </div>
+                  {/* Title & Description */}
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-white/70 font-body text-xs md:text-sm leading-relaxed">
+                      {service.fullDescription}
+                    </p>
+                  </div>
 
-                {/* CTA Link */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white/80 group-hover:text-[#C5A059] transition-colors">
-                    Explore Service Details
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-[#C5A059] group-hover:translate-x-1 transition-transform" />
-                </div>
+                  {/* CTA Link */}
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-white/80 group-hover:text-[#C5A059] transition-colors">
+                      Explore Service Details
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-[#C5A059] group-hover:translate-x-1 transition-transform" />
+                  </div>
 
+                </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

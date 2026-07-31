@@ -48,40 +48,46 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
           trigger: outerWrapperRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.2,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
         },
       });
 
+      // Background Layer 1 subtle zoom out & fade
       tl.to(
         bgImageRef.current,
-        { scale: 1.15, opacity: 0.25, ease: "none" },
+        { scale: 1.1, opacity: 0.15, ease: "none" },
         0
       );
 
+      // Background Layer 2 smooth crossfade
       tl.fromTo(
         bgImageRef2.current,
-        { opacity: 0, scale: 1.1 },
-        { opacity: 0.45, scale: 1, ease: "none" },
-        0.2
+        { opacity: 0, scale: 1.05 },
+        { opacity: 0.5, scale: 1, ease: "none" },
+        0.1
       );
 
+      // Hero Content remains readable, then smoothly elevates
       tl.to(
         heroContentRef.current,
-        { opacity: 0.1, y: -80, ease: "power2.in" },
-        0
+        { opacity: 0, y: -60, ease: "power2.inOut" },
+        0.3
       );
 
+      // Center Brand Emblem precise reveal & hold
       tl.fromTo(
         centerLogoRef.current,
-        { opacity: 0, scale: 0.7 },
-        { opacity: 1, scale: 1, ease: "power2.out" },
-        0.4
+        { opacity: 0, scale: 0.85, y: 20 },
+        { opacity: 1, scale: 1, y: 0, ease: "power3.out" },
+        0.45
       );
 
+      // Final Emblem fadeout before next section
       tl.to(
         centerLogoRef.current,
-        { opacity: 0, scale: 1.5, ease: "power1.inOut" },
-        0.75
+        { opacity: 0, scale: 1.15, ease: "power2.in" },
+        0.85
       );
     },
     { scope: outerWrapperRef, dependencies: [prefersReducedMotion] }
@@ -90,7 +96,7 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
   return (
     <div
       ref={outerWrapperRef}
-      className="relative w-full h-[280vh] bg-[#050505] text-white"
+      className="relative w-full h-[220vh] bg-[#050505] text-white"
     >
       {/* Sticky Viewport Frame */}
       <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between">
@@ -136,7 +142,7 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
         {/* Hero Content */}
         <div
           ref={heroContentRef}
-          className="relative z-10 w-full max-w-screen-2xl mx-auto px-6 md:px-12 pt-36 md:pt-44 pb-12 flex flex-col justify-between h-full text-white"
+          className="relative z-10 w-full max-w-screen-2xl mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-12 flex flex-col justify-between h-full text-white"
         >
           <div className="max-w-4xl space-y-6">
             
@@ -162,10 +168,10 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
             {/* CTA Buttons */}
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link href="/properties">
-                <Button size="lg" variant="primary" className="flex items-center gap-3">
+                <Button size="lg" variant="primary" className="group flex items-center gap-3">
                   <span>Explore Properties</span>
-                  <span className="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center">
-                    <ArrowRight className="w-4 h-4 text-black" />
+                  <span className="w-7 h-7 rounded-full bg-black/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="w-3.5 h-3.5 text-black" />
                   </span>
                 </Button>
               </Link>

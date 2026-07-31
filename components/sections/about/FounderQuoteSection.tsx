@@ -41,11 +41,11 @@ export function FounderQuoteSection() {
             <div className="double-bezel-inner space-y-6">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/5 border border-white/10">
                 <Image
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80"
+                  src="/images/ceo.jpeg"
                   alt={COMPANY.founder.name}
                   width={800}
                   height={1000}
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-top w-full h-full group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
