@@ -9,12 +9,14 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const montserrat = Montserrat({
   subsets: ['latin'],
   variable: '--font-montserrat',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const newsreader = Newsreader({
@@ -22,6 +24,7 @@ const newsreader = Newsreader({
   variable: '--font-newsreader',
   display: 'swap',
   style: ['normal', 'italic'],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
