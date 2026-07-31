@@ -3,19 +3,52 @@
 import React, { useState } from "react";
 import { COMPANY } from "@/lib/constants/company";
 import { Button } from "@/components/ui/Button";
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Phone, Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 export function ContactFormSection() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    service: "Property Management & Landlord SLA",
+    message: "",
+  });
+
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          message: formData.message,
+          source: "contact",
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Failed to submit inquiry.");
+      }
+
       setSubmitted(true);
-    }, 1000);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Submission failed. Please try again.";
+      setErrorMessage(msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -91,7 +124,21 @@ export function ContactFormSection() {
                   <p className="text-white/70 text-sm max-w-md mx-auto">
                     Thank you. A senior QuestSide advisor will contact you within 15 minutes.
                   </p>
-                  <Button onClick={() => setSubmitted(false)} size="md" variant="outline" className="mt-4">
+                  <Button
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({
+                        name: "",
+                        phone: "",
+                        email: "",
+                        service: "Property Management & Landlord SLA",
+                        message: "",
+                      });
+                    }}
+                    size="md"
+                    variant="outline"
+                    className="mt-4"
+                  >
                     Send Another Message
                   </Button>
                 </div>
@@ -102,6 +149,13 @@ export function ContactFormSection() {
                     <p className="text-xs text-white/50">All communications are strictly confidential under UAE data privacy regulations.</p>
                   </div>
 
+                  {errorMessage && (
+                    <div className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 flex items-center gap-3 text-red-300 text-xs font-body">
+                      <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
@@ -110,6 +164,8 @@ export function ContactFormSection() {
                       <input
                         type="text"
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Tariq Al-Mansoori"
                         className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
                       />
@@ -122,6 +178,8 @@ export function ContactFormSection() {
                       <input
                         type="tel"
                         required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+971 50 000 0000"
                         className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
                       />
@@ -136,6 +194,8 @@ export function ContactFormSection() {
                       <input
                         type="email"
                         required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@company.com"
                         className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
                       />
@@ -145,12 +205,16 @@ export function ContactFormSection() {
                       <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                         Service Interest *
                       </label>
-                      <select className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all cursor-pointer">
-                        <option value="property-management">Property Management & Landlord SLA</option>
-                        <option value="residential-buy">Buying Luxury Property (Saadiyat / Yas)</option>
-                        <option value="residential-sell">Selling Property</option>
-                        <option value="commercial">Commercial & Retail Leasing</option>
-                        <option value="consultancy">Investment & Golden Visa</option>
+                      <select
+                        value={formData.service}
+                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all cursor-pointer"
+                      >
+                        <option value="Property Management & Landlord SLA">Property Management & Landlord SLA</option>
+                        <option value="Buying Luxury Property (Saadiyat / Yas)">Buying Luxury Property (Saadiyat / Yas)</option>
+                        <option value="Selling Property">Selling Property</option>
+                        <option value="Commercial & Retail Leasing">Commercial & Retail Leasing</option>
+                        <option value="Investment & Golden Visa">Investment & Golden Visa</option>
                       </select>
                     </div>
                   </div>
@@ -161,6 +225,8 @@ export function ContactFormSection() {
                     </label>
                     <textarea
                       rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your property goals, villa location, or management requirements..."
                       className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all resize-none"
                     ></textarea>
