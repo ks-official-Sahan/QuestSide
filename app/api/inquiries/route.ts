@@ -135,10 +135,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ success: true, emailSent: false }, { status: 201 });
   }
 
-  const rawRecipients = process.env.RESEND_RECIPIENT_EMAILS || "info@valoremrealestate.ae";
+  const rawRecipients = process.env.RESEND_RECIPIENT_EMAILS || "info@questside.ae";
+  const rawCcRecipients = process.env.RESEND_CC_EMAILS || "info@valoremrealestate.ae";
   const senderEmail = process.env.RESEND_SENDER_EMAIL ?? "onboarding@resend.dev";
   const senderName = process.env.RESEND_SENDER_NAME ?? "QuestSide Real Estate";
   const recipientEmails = rawRecipients
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+  const ccEmails = rawCcRecipients
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
@@ -148,6 +153,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const { data, error } = await resend.emails.send({
       from: `${senderName} <${senderEmail}>`,
       to: recipientEmails,
+      cc: ccEmails.length > 0 ? ccEmails : undefined,
       replyTo: inquiry.email,
       subject: buildSubject(inquiry),
       html: buildHtml(inquiry, clientIp),

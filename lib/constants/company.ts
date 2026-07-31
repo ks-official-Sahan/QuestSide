@@ -50,7 +50,7 @@ export const COMPANY = {
     phone_primary: "+971 50 888 9477",
     phone_office: "+971 4 337 8040",
     emergency_hotline: "+971 50 888 9477",
-    email: "info@valoremrealestate.ae",
+    email: "info@questside.ae",
     ccEmail: "info@valoremrealestate.ae",
     website: "https://questside.ae",
   },
