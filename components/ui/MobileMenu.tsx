@@ -4,7 +4,6 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowRight } from 'lucide-react';
 import { NavItem } from '@/components/layout/NavItem';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import Link from 'next/link';
@@ -30,7 +29,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <Logo size="sm" />
             
             <div className="flex items-center gap-3">
-              <ThemeToggle />
               <button
                 onClick={onClose}
                 className="p-2 rounded-full bg-white/10 text-white hover:text-[#C5A059] transition-colors cursor-pointer"

@@ -5,7 +5,6 @@ import { NavItem } from './NavItem';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { Menu, ArrowRight } from 'lucide-react';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import Link from 'next/link';
 import { MobileMenu } from '@/components/ui/MobileMenu';
@@ -82,7 +81,6 @@ export function TopNavBar() {
 
           {/* RIGHT: Actions */}
           <div className="flex-1 flex items-center justify-end gap-3 z-[60]">
-            <ThemeToggle />
             <div className="hidden sm:block">
               <Link href="/contact">
                 <Button size="md" className="flex items-center gap-2">
