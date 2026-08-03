@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ShieldCheck, Clock, FileSpreadsheet, Users, BarChart3 } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Clock, FileSpreadsheet, Users, BarChart3, ArrowRight, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { COMPANY } from "@/lib/constants/company";
+import { Button } from "@/components/ui/Button";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +54,51 @@ export function ValuePropositionSection() {
       {/* Asymmetrical Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         
-        {/* Card 1: UAE Local Mastery (Col 8) */}
+        {/* Featured Card: Zero-Fee Property Management (Col 12) */}
+        <div className="value-bento-card md:col-span-12 double-bezel-outer opacity-0 translate-y-10 scale-95 group">
+          <div className="double-bezel-inner h-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8 p-6 md:p-10 bg-gradient-to-r from-[#1B2A4A]/50 via-[#050505] to-[#1B2A4A]/50">
+            <div className="space-y-4 max-w-3xl">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#C5A059] text-[11px] font-semibold uppercase tracking-[0.2em]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>EXCLUSIVE LANDLORD BENEFIT</span>
+              </div>
+
+              <h3 className="text-3xl md:text-5xl font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors [text-wrap:balance]">
+                We Manage Your Properties <span className="text-[#C5A059]">Without Management Fees.</span>
+              </h3>
+
+              <p className="text-white/80 text-base md:text-lg font-body leading-relaxed max-w-2xl">
+                Retain 100% of your rental income. QuestSide provides full institutional landlord representation, tenant background vetting, and 24/7 SLA emergency maintenance at zero management commission to owners.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-mono text-white/70">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
+                  <span>0% Management Commissions</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
+                  <span>100% Net Yield Retention</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
+                  <span>24/7 SLA Emergency Dispatch</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="shrink-0 pt-2 md:pt-0">
+              <Link href="/contact">
+                <Button size="lg" variant="primary" className="flex items-center gap-3">
+                  <span>Enquire For Zero-Fee Management</span>
+                  <span className="w-7 h-7 rounded-full bg-black/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="w-3.5 h-3.5 text-black" />
+                  </span>
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
         <div className="value-bento-card md:col-span-8 double-bezel-outer opacity-0 translate-y-10 scale-95 group">
           <div className="double-bezel-inner h-full flex flex-col justify-between space-y-8">
             <div className="flex items-center justify-between">
