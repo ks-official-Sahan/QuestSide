@@ -32,8 +32,8 @@ export function ServicesBentoGrid() {
             <span>6 STRATEGIC VERTICALS</span>
           </div>
 
-          <h2 className="text-3xl md:text-5xl font-headline font-bold tracking-tight leading-tight text-white">
-            The 6 Sides of <span className="italic font-display font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] via-[#F5F0E8] to-[#C5A059]">Real Estate Excellence.</span>
+          <h2 className="text-3xl md:text-5xl font-headline font-bold tracking-[-0.03em] leading-tight text-white [text-wrap:balance]">
+            The 6 Sides of <span className="italic font-display font-normal text-[#C5A059]">Real Estate Excellence.</span>
           </h2>
 
           <p className="text-white/70 text-base md:text-lg font-body leading-relaxed">

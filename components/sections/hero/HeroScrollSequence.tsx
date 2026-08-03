@@ -153,9 +153,9 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-headline font-extrabold tracking-tight leading-[1.08] drop-shadow-2xl">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-extrabold tracking-[-0.03em] leading-[1.08] drop-shadow-2xl [text-wrap:balance]">
               {content?.headline || "Your Property,"}{" "}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] via-[#F5F0E8] to-[#C5A059]">
+              <span className="block text-[#C5A059]">
                 {content?.subheadline || "Our Priority."}
               </span>
             </h1>
