@@ -78,7 +78,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           <div className="pt-2 flex items-center justify-between gap-4">
             <div>
               <div className="text-[10px] font-mono uppercase text-white/40">Starting Price</div>
-              <div className="text-lg font-headline font-bold text-[#C5A059]">
+              <div className="text-lg font-headline font-bold text-[#C5A059] tabular-nums">
                 {property.price_display}
               </div>
             </div>
