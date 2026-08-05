@@ -158,10 +158,11 @@ export function ContactFormSection() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                      <label htmlFor="inquiry-name" className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                         Full Name *
                       </label>
                       <input
+                        id="inquiry-name"
                         type="text"
                         required
                         value={formData.name}
@@ -172,10 +173,11 @@ export function ContactFormSection() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                      <label htmlFor="inquiry-phone" className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                         Phone / WhatsApp *
                       </label>
                       <input
+                        id="inquiry-phone"
                         type="tel"
                         required
                         value={formData.phone}
@@ -188,10 +190,11 @@ export function ContactFormSection() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                      <label htmlFor="inquiry-email" className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                         Email Address *
                       </label>
                       <input
+                        id="inquiry-email"
                         type="email"
                         required
                         value={formData.email}
@@ -202,10 +205,11 @@ export function ContactFormSection() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                      <label htmlFor="inquiry-service" className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                         Service Interest *
                       </label>
                       <select
+                        id="inquiry-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all cursor-pointer"
@@ -220,10 +224,11 @@ export function ContactFormSection() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
+                    <label htmlFor="inquiry-message" className="text-xs font-bold font-headline uppercase tracking-wider text-white/70">
                       Message / Property Requirements
                     </label>
                     <textarea
+                      id="inquiry-message"
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}

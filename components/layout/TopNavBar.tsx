@@ -53,6 +53,7 @@ export function TopNavBar() {
         animate={hidden ? "hidden" : "visible"}
         transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
         data-navbar
+        aria-label="Main navigation"
         className="fixed w-full z-50 transition-all duration-300 top-10 md:top-11"
       >
         <div className="flex items-center justify-between w-[94%] max-w-screen-2xl mx-auto relative gap-2">
