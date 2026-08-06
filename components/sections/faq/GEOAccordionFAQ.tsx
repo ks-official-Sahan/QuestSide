@@ -92,14 +92,19 @@ export function GEOAccordionFAQ() {
                   />
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={`faq-answer-${idx}`}
-                    className="pt-4 mt-4 border-t border-white/10 text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8"
-                  >
+                <div
+                  id={`faq-answer-${idx}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${idx}`}
+                  hidden={!isOpen}
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100 pt-4 mt-4 border-t border-white/10" : "grid-rows-[0fr] opacity-0 pt-0 mt-0"
+                  }`}
+                >
+                  <div className="overflow-hidden text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8">
                     {faq.answer}
                   </div>
-                )}
+                </div>
               </div>
             </div>
           );

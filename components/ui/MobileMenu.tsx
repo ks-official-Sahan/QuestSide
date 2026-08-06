@@ -31,7 +31,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={onClose}
-                className="p-2 rounded-full bg-white/10 text-white hover:text-[#C5A059] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-white/10 text-white hover:text-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] transition-colors cursor-pointer"
                 aria-label="Close mobile menu"
               >
                 <X className="w-6 h-6" />

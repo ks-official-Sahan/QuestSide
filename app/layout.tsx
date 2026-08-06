@@ -129,16 +129,10 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#050505] text-[#F5F5F0] antialiased min-h-screen flex flex-col font-sans selection:bg-[#C5A059] selection:text-black">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#C5A059] focus:text-black font-headline font-bold text-xs uppercase tracking-widest rounded-full shadow-2xl transition-all"
-        >
-          Skip to main content
-        </a>
         <ThemeProvider>
-          <main id="main-content" className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col">
             {children}
-          </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

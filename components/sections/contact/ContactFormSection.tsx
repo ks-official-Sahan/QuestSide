@@ -118,8 +118,8 @@ export function ContactFormSection() {
             <div className="double-bezel-inner space-y-6">
               
               {submitted ? (
-                <div className="py-16 text-center space-y-4">
-                  <CheckCircle2 className="w-16 h-16 text-[#C5A059] mx-auto animate-bounce" />
+                <div className="py-16 text-center space-y-4 animate-in fade-in duration-500">
+                  <CheckCircle2 className="w-16 h-16 text-[#C5A059] mx-auto transition-transform duration-500 scale-100" />
                   <h3 className="text-2xl font-headline font-bold text-white">Inquiry Received</h3>
                   <p className="text-white/70 text-sm max-w-md mx-auto">
                     Thank you. A senior QuestSide advisor will contact you within 15 minutes.

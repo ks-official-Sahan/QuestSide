@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,6 +9,7 @@ import Link from "next/link";
 import { COMPANY } from "@/lib/constants/company";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,17 +32,29 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
   const bgImageRef2 = useRef<HTMLDivElement>(null);
   const centerLogoRef = useRef<HTMLDivElement>(null);
 
-  const prefersReducedMotion =
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(motionQuery.matches);
+    const handleMotionChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mobileQuery.matches);
+    const handleMobileChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mobileQuery.addEventListener("change", handleMobileChange);
+
+    return () => {
+      motionQuery.removeEventListener("change", handleMotionChange);
+      mobileQuery.removeEventListener("change", handleMobileChange);
+    };
+  }, []);
 
   useGSAP(
     () => {
-      if (prefersReducedMotion) return;
-
-      const mediaQuery = window.matchMedia("(min-width: 768px)");
-      if (!mediaQuery.matches) return;
+      if (prefersReducedMotion || isMobile) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -60,64 +73,71 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
         0
       );
 
-      // Background Layer 2 smooth crossfade
-      tl.fromTo(
+      // Background Layer 2 crossfade in
+      tl.to(
         bgImageRef2.current,
-        { opacity: 0, scale: 1.05 },
-        { opacity: 0.5, scale: 1, ease: "none" },
-        0.1
+        { opacity: 0.45, scale: 1.05, ease: "none" },
+        0.15
       );
 
-      // Hero Content remains readable, then smoothly elevates
+      // Hero Content text fade out & scale
       tl.to(
         heroContentRef.current,
-        { opacity: 0, y: -60, ease: "power2.inOut" },
+        { opacity: 0, y: -80, scale: 0.95, ease: "power1.in" },
         0.3
       );
 
-      // Center Brand Emblem precise reveal & hold
+      // Center Emblem reveal
       tl.fromTo(
         centerLogoRef.current,
-        { opacity: 0, scale: 0.85, y: 20 },
-        { opacity: 1, scale: 1, y: 0, ease: "power3.out" },
-        0.45
+        { opacity: 0, scale: 0.8 },
+        { opacity: 1, scale: 1, ease: "power2.out" },
+        0.55
       );
 
-      // Final Emblem fadeout before next section
+      // Center Emblem exit
       tl.to(
         centerLogoRef.current,
-        { opacity: 0, scale: 1.15, ease: "power2.in" },
+        { opacity: 0, scale: 1.1, ease: "power1.in" },
         0.85
       );
     },
-    { scope: outerWrapperRef, dependencies: [prefersReducedMotion] }
+    { scope: outerWrapperRef, dependencies: [prefersReducedMotion, isMobile] }
   );
 
   return (
     <div
       ref={outerWrapperRef}
-      className="relative w-full h-[220vh] bg-[#050505] text-white"
+      className={cn(
+        "relative w-full bg-[#050505] text-white",
+        prefersReducedMotion || isMobile ? "h-[100dvh]" : "h-[220vh]"
+      )}
     >
       {/* Sticky Viewport Frame */}
       <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between">
         
         {/* Background Layer 1 */}
-        <div
-          ref={bgImageRef}
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-40"
-          style={{
-            backgroundImage: `url(${HERO_IMAGE_URL})`,
-          }}
-        />
+        <div ref={bgImageRef} className="absolute inset-0 z-0 opacity-40">
+          <Image
+            src={HERO_IMAGE_URL}
+            alt="QuestSide Luxury Villa Architecture"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
         {/* Background Layer 2 */}
-        <div
-          ref={bgImageRef2}
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-0"
-          style={{
-            backgroundImage: `url(${HERO_BG2_URL})`,
-          }}
-        />
+        <div ref={bgImageRef2} className="absolute inset-0 z-0 opacity-0">
+          <Image
+            src={HERO_BG2_URL}
+            alt="Abu Dhabi Skyline Dusk View"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
         {/* Hero Fog & Dark Vignette */}
         <div className="absolute inset-0 hero-fog z-[1] pointer-events-none" />
