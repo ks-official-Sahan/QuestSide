@@ -1,11 +1,17 @@
 import React from 'react';
+import { Metadata } from 'next';
 import { FounderQuoteSection } from '@/components/sections/about/FounderQuoteSection';
 import { ValuePropositionSection } from '@/components/sections/value-prop/ValuePropositionSection';
 import { ContactFormSection } from '@/components/sections/contact/ContactFormSection';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'About Us | QuestSide Real Estate Abu Dhabi',
-  description: 'Learn about QuestSide Real Estate, our Managing Director Baha Eldin Amir Mohamoud Mahgoub, parent company Valorem Group, and our Abu Dhabi brokerage licenses.',
+  description: 'Learn about QuestSide Real Estate, our Founder Baha Eldin Amir Mahgoub Mahmoud, parent company Valorem Group, and our Abu Dhabi brokerage licenses.',
+  openGraph: {
+    title: 'About Us | QuestSide Real Estate Abu Dhabi',
+    description: 'Learn about QuestSide Real Estate, our Founder Baha Eldin Amir Mahgoub Mahmoud, parent company Valorem Group, and our Abu Dhabi brokerage licenses.',
+    type: 'website',
+  },
 };
 
 export default function AboutPage() {

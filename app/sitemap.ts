@@ -1,10 +1,11 @@
 import { MetadataRoute } from 'next';
 import { COMPANY } from '@/lib/constants/company';
+import { getCachedAllListings } from '@/lib/propertyfinder/cache';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = COMPANY.contact.website;
 
-  const routes = [
+  const staticRoutes = [
     '',
     '/about',
     '/services',
@@ -14,12 +15,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms-and-conditions',
   ];
 
-  const serviceRoutes = COMPANY.services.map((service) => `/services/${service.id}`);
+  const serviceRoutes = COMPANY.services.map((service) => `/services/${service.slug}`);
 
-  return [...routes, ...serviceRoutes].map((route) => ({
+  let propertyRoutes: string[] = [];
+  try {
+    const properties = await getCachedAllListings();
+    propertyRoutes = properties.map((p) => `/properties/${p.slug}`);
+  } catch (err) {
+    console.warn("[Sitemap] Failed to fetch property routes for sitemap", err);
+  }
+
+  const allRoutes = [...staticRoutes, ...serviceRoutes, ...propertyRoutes];
+
+  return allRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: route.startsWith('/properties/') ? 'daily' as const : 'weekly' as const,
+    priority: route === '' ? 1.0 : route.startsWith('/properties/') ? 0.9 : 0.8,
   }));
 }
