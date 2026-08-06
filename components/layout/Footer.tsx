@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { COMPANY } from "@/lib/constants/company";
@@ -7,7 +5,10 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { Logo } from "@/components/ui/Logo";
 
-export function Footer() {
+export async function Footer() {
+  'use cache';
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-[#050505] text-white border-t border-white/10 pt-20 pb-12">
       <div className="max-w-screen-2xl mx-auto px-4 md:px-8">
@@ -105,34 +106,34 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Social Icons */}
+            {/* Social Icons with 44px min touch target */}
             <div className="pt-4 flex items-center gap-3">
               <a
                 href={COMPANY.social_media.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 aria-label="Facebook"
               >
-                <FaFacebookF className="w-3.5 h-3.5" />
+                <FaFacebookF className="w-4 h-4" />
               </a>
               <a
                 href={COMPANY.social_media.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 aria-label="Instagram"
               >
-                <FaInstagram className="w-3.5 h-3.5" />
+                <FaInstagram className="w-4 h-4" />
               </a>
               <a
                 href={COMPANY.social_media.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-black flex items-center justify-center transition-colors text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 aria-label="LinkedIn"
               >
-                <FaLinkedinIn className="w-3.5 h-3.5" />
+                <FaLinkedinIn className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -142,7 +143,7 @@ export function Footer() {
         {/* Bottom Sub-Footer */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-white/40">
           <div>
-            © 2026 {COMPANY.name} ({COMPANY.parentCompany.name}). All Rights Reserved.
+            © {currentYear} {COMPANY.name} ({COMPANY.parentCompany.name}). All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-6">

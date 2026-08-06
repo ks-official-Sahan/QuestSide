@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { COMPANY } from '@/lib/constants/company';
 import { ShieldCheck, Phone } from 'lucide-react';

@@ -14,7 +14,7 @@ export function TopNavBar() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = React.useRef(0);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 80) {
@@ -25,12 +25,12 @@ export function TopNavBar() {
 
     const heroZone = typeof window !== 'undefined' ? window.innerHeight * 0.4 : 0;
 
-    if (latest > lastScrollY && latest > 150 && latest > heroZone) {
+    if (latest > lastScrollYRef.current && latest > 150 && latest > heroZone) {
       setHidden(true);
     } else {
       setHidden(false);
     }
-    setLastScrollY(latest);
+    lastScrollYRef.current = latest;
   });
 
   useEffect(() => {

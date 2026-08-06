@@ -25,6 +25,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             alt={property.title}
             width={1200}
             height={750}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
           />
           <div className="absolute top-3 left-3 bg-[#050505]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#C5A059]/40 text-[10px] font-mono font-bold text-[#C5A059] uppercase tracking-wider">
