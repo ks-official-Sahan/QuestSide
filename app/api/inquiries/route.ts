@@ -98,7 +98,33 @@ function buildHtml(inquiry: InquiryPayload, clientIp: string): string {
   `;
 }
 
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 5;
+const ipRequestStore = new Map<string, { count: number; resetTime: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const record = ipRequestStore.get(ip);
+  if (!record || now > record.resetTime) {
+    ipRequestStore.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return true;
+  }
+  record.count += 1;
+  return false;
+}
+
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  const clientIp = getClientIp(req);
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a minute before submitting again." },
+      { status: 429 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -114,18 +140,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const inquiry = body as InquiryPayload;
-  const clientIp = getClientIp(req);
+  const inquiryId = `inq_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`;
 
+  // PII Redacted log for audit compliance
   console.log("[QuestSide Inquiry Received]", {
-    name: inquiry.name,
-    email: inquiry.email,
-    phone: inquiry.phone ?? "—",
-    service: inquiry.service ?? inquiry.inquiryType ?? "—",
-    message: (inquiry.message ?? "").slice(0, 200),
-    property: inquiry.propertyTitle ?? "—",
-    propertySlug: inquiry.propertySlug ?? "—",
+    inquiryId,
     source: inquiry.source ?? "unknown",
-    ipAddress: clientIp,
+    hasEmail: Boolean(inquiry.email),
+    hasPhone: Boolean(inquiry.phone),
+    propertySlug: inquiry.propertySlug ?? "—",
     receivedAt: new Date().toISOString(),
   });
 
