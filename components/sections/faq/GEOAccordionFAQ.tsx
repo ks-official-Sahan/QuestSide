@@ -70,7 +70,7 @@ export function GEOAccordionFAQ() {
           return (
             <div
               key={faq.question}
-              className="double-bezel-outer transition-all duration-300"
+              className="double-bezel-outer transition-[border-color,box-shadow] duration-200 ease-out"
             >
               <div className="double-bezel-inner space-y-0 p-4 md:p-6">
                 <button
@@ -81,12 +81,12 @@ export function GEOAccordionFAQ() {
                 >
                   <div className="flex items-center gap-3">
                     <HelpCircle className="w-5 h-5 text-[#C5A059] shrink-0" />
-                    <span className="text-base md:text-lg font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors">
+                    <span className="text-base md:text-lg font-headline font-bold text-white [@media(hover:hover)]:group-hover:text-[#C5A059] transition-colors duration-160">
                       {faq.question}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#C5A059] shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-[#C5A059] shrink-0 transition-transform duration-200 ease-out ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -97,11 +97,11 @@ export function GEOAccordionFAQ() {
                   role="region"
                   aria-labelledby={`faq-question-${idx}`}
                   hidden={!isOpen}
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100 pt-4 mt-4 border-t border-white/10" : "grid-rows-[0fr] opacity-0 pt-0 mt-0"
+                  className={`grid transition-[grid-template-rows,opacity] duration-220 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <div className="overflow-hidden text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8">
+                  <div className="overflow-hidden text-xs md:text-sm font-body text-white/70 leading-relaxed pl-8 pt-4 mt-4 border-t border-white/10">
                     {faq.answer}
                   </div>
                 </div>

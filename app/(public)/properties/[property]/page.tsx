@@ -76,8 +76,47 @@ export default async function PropertyDetailPage({
   const asOfYear =
     asOfIso && asOfIso.length >= 4 ? asOfIso.slice(0, 4) : null;
 
+  const propertyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: property.title,
+    description: property.description ?? property.title,
+    url: `${COMPANY.contact.website}/properties/${slug}`,
+    image: property.image_url ? [property.image_url] : [],
+    datePosted: property.pf_published_at ?? new Date().toISOString(),
+    offers: {
+      "@type": "Offer",
+      price: property.price_aed || 0,
+      priceCurrency: "AED",
+      availability: "https://schema.org/InStock",
+      validFrom: property.pf_published_at ?? new Date().toISOString(),
+    },
+    itemOffered: {
+      "@type": "SingleFamilyResidence",
+      name: property.title,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: property.location.name || "Abu Dhabi",
+        addressRegion: "Abu Dhabi Emirate",
+        addressCountry: "AE",
+      },
+      numberOfRooms: property.bedrooms ?? undefined,
+      numberOfBathroomsTotal: property.bathrooms ?? undefined,
+      floorSize: property.space_sqft ? {
+        "@type": "QuantitativeValue",
+        value: property.space_sqft,
+        unitCode: "FTK",
+      } : undefined,
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#050505] text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(propertyJsonLd) }}
+      />
+
       <PropertyPageContent
         property={property}
         asOfYmd={asOfYmd}

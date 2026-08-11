@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 interface NavItemProps {
@@ -21,14 +22,21 @@ export function NavItem({ href, children, onClick, className }: NavItemProps) {
       href={href}
       onClick={onClick}
       className={cn(
-        "px-4 py-1.5 rounded-full text-xs font-headline font-bold uppercase tracking-wider transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+        "relative px-4 py-1.5 rounded-full text-xs font-headline font-bold uppercase tracking-wider transition-colors duration-160 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
         isActive 
-          ? "bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059]/40" 
-          : "text-white/80 hover:text-[#C5A059] hover:bg-white/5",
+          ? "text-[#C5A059]" 
+          : "text-white/80 [@media(hover:hover)]:hover:text-[#C5A059] [@media(hover:hover)]:hover:bg-white/5",
         className
       )}
     >
-      {children}
+      {isActive && (
+        <motion.span
+          layoutId="activeNavPill"
+          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          className="absolute inset-0 bg-[#C5A059]/20 border border-[#C5A059]/40 rounded-full z-0"
+        />
+      )}
+      <span className="relative z-10">{children}</span>
     </Link>
   );
 }

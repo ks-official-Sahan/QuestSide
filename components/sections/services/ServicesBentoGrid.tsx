@@ -40,7 +40,7 @@ export function ServicesBentoGrid() {
         </div>
 
         <Link href="/services">
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/10 border border-white/20 hover:border-[#C5A059] text-xs font-headline font-bold uppercase tracking-wider transition-all text-white cursor-pointer">
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/10 border border-white/20 [@media(hover:hover)]:hover:border-[#C5A059] text-xs font-headline font-bold uppercase tracking-wider transition-[border-color,background-color] duration-160 ease-out text-white cursor-pointer">
             <span>View All Verticals</span>
             <ArrowRight className="w-4 h-4 text-[#C5A059]" />
           </div>
@@ -58,12 +58,12 @@ export function ServicesBentoGrid() {
               href={`/services/${service.slug}`}
               className="block group"
             >
-              <div className="service-card double-bezel-outer group-hover:-translate-y-1.5 transition-all duration-300">
+              <div className="service-card double-bezel-outer [@media(hover:hover)]:group-hover:-translate-y-1.5 transition-[transform,box-shadow] duration-200 ease-out">
                 <div className="double-bezel-inner h-full flex flex-col justify-between space-y-6">
                   
                   {/* Icon & Index */}
                   <div className="flex items-center justify-between">
-                    <div className="w-14 h-14 rounded-2xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shadow-lg group-hover:bg-[#C5A059] group-hover:text-black transition-colors duration-300">
+                    <div className="w-14 h-14 rounded-2xl bg-[#1B2A4A] text-[#C5A059] flex items-center justify-center shadow-lg [@media(hover:hover)]:group-hover:bg-[#C5A059] [@media(hover:hover)]:group-hover:text-black transition-colors duration-200 ease-out">
                       <IconComponent className="w-7 h-7" />
                     </div>
                     <span className="text-xs font-mono font-bold text-[#C5A059]">
@@ -73,7 +73,7 @@ export function ServicesBentoGrid() {
 
                   {/* Title & Description */}
                   <div className="space-y-3">
-                    <h3 className="text-xl font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors">
+                    <h3 className="text-xl font-headline font-bold text-white [@media(hover:hover)]:group-hover:text-[#C5A059] transition-colors duration-160">
                       {service.title}
                     </h3>
                     <p className="text-white/70 font-body text-xs md:text-sm leading-relaxed">
@@ -83,10 +83,10 @@ export function ServicesBentoGrid() {
 
                   {/* CTA Link */}
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-white/80 group-hover:text-[#C5A059] transition-colors">
+                    <span className="text-xs font-semibold text-white/80 [@media(hover:hover)]:group-hover:text-[#C5A059] transition-colors duration-160">
                       Explore Service Details
                     </span>
-                    <ArrowRight className="w-4 h-4 text-[#C5A059] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#C5A059] [@media(hover:hover)]:group-hover:translate-x-1 transition-transform duration-160 ease-out" />
                   </div>
 
                 </div>

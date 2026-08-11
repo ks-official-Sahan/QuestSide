@@ -13,16 +13,38 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
+const menuVariants = {
+  initial: { opacity: 0, y: '-100%' },
+  animate: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.28, ease: [0.23, 1, 0.32, 1] as const }
+  },
+  exit: { 
+    opacity: 0, 
+    y: '-100%',
+    transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] as const }
+  }
+};
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/properties', label: 'Properties' },
+  { href: '/contact', label: 'Contact' },
+];
+
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {isOpen && (
         <motion.div 
           id="mobile-menu"
-          initial={{ opacity: 0, y: '-100%' }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: '-100%' }}
-          transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          variants={menuVariants}
           className="fixed inset-0 bg-[#050505]/95 backdrop-blur-3xl z-[100] lg:hidden flex flex-col p-6 overflow-y-auto text-white"
         >
           <div className="flex items-center justify-between mb-8 shrink-0">
@@ -40,11 +62,18 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </div>
 
           <div className="flex flex-col gap-3 my-auto py-6">
-            <NavItem href="/" onClick={onClose} className="text-lg py-3">Home</NavItem>
-            <NavItem href="/about" onClick={onClose} className="text-lg py-3">About</NavItem>
-            <NavItem href="/services" onClick={onClose} className="text-lg py-3">Services</NavItem>
-            <NavItem href="/properties" onClick={onClose} className="text-lg py-3">Properties</NavItem>
-            <NavItem href="/contact" onClick={onClose} className="text-lg py-3">Contact</NavItem>
+            {navItems.map((item, idx) => (
+              <motion.div
+                key={item.href}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, delay: 0.08 + idx * 0.035, ease: [0.23, 1, 0.32, 1] as const }}
+              >
+                <NavItem href={item.href} onClick={onClose} className="text-lg py-3">
+                  {item.label}
+                </NavItem>
+              </motion.div>
+            ))}
           </div>
 
           <div className="pt-6 border-t border-white/10 shrink-0 space-y-4">

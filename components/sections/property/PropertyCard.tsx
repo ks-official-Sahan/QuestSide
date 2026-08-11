@@ -15,7 +15,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const detailUrl = `/properties/${property.slug}`;
 
   return (
-    <div className="double-bezel-outer group hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col">
+    <div className="double-bezel-outer group [@media(hover:hover)]:hover:-translate-y-1.5 transition-[transform,box-shadow] duration-200 ease-out h-full flex flex-col">
       <div className="double-bezel-inner flex-1 flex flex-col justify-between space-y-5 p-4 md:p-6">
         
         {/* Image Frame */}
@@ -26,7 +26,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             width={1200}
             height={750}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
+            className="object-cover w-full h-full [@media(hover:hover)]:group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
           />
           <div className="absolute top-3 left-3 bg-[#050505]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#C5A059]/40 text-[10px] font-mono font-bold text-[#C5A059] uppercase tracking-wider">
             {property.status || property.category}
@@ -47,7 +47,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             </div>
 
             <Link href={detailUrl} className="block">
-              <h3 className="text-lg md:text-xl font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors line-clamp-2">
+              <h3 className="text-lg md:text-xl font-headline font-bold text-white [@media(hover:hover)]:group-hover:text-[#C5A059] transition-colors duration-160 line-clamp-2">
                 {property.title}
               </h3>
             </Link>

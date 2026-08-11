@@ -46,7 +46,7 @@ export function Button<T extends ElementType = 'button'>({
   return (
     <Component
       className={cn(
-        'inline-flex items-center justify-center gap-2.5 rounded-full font-headline uppercase transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
+        'inline-flex items-center justify-center gap-2.5 rounded-full font-headline uppercase transition-[color,background-color,border-color,box-shadow,transform] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
         variantStyles,
         sizeClasses[size],
         className

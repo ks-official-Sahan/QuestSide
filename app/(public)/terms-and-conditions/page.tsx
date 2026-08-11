@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { COMPANY } from "@/lib/constants/company";
-import { FileText, ArrowLeft, Scale } from "lucide-react";
+import { ArrowLeft, Scale } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {

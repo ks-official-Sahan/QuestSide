@@ -59,7 +59,7 @@ export function GoogleReviewsSection() {
       {/* Review Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {REVIEWS.map((review) => (
-          <div key={review.name} className="double-bezel-outer group hover:-translate-y-1.5 transition-all duration-300">
+          <div key={review.name} className="double-bezel-outer group [@media(hover:hover)]:hover:-translate-y-1.5 transition-[transform,box-shadow] duration-200 ease-out">
             <div className="double-bezel-inner h-full flex flex-col justify-between space-y-6">
               
               <div className="space-y-4">
@@ -79,7 +79,7 @@ export function GoogleReviewsSection() {
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                 <div>
-                  <div className="text-sm font-headline font-bold text-white group-hover:text-[#C5A059] transition-colors">{review.name}</div>
+                  <div className="text-sm font-headline font-bold text-white [@media(hover:hover)]:group-hover:text-[#C5A059] transition-colors duration-160">{review.name}</div>
                   <div className="text-[11px] text-white/50">{review.role}</div>
                 </div>
                 <ShieldCheck className="w-5 h-5 text-[#C5A059]" />

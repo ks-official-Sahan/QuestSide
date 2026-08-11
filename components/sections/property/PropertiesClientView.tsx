@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useDeferredValue } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Search, SlidersHorizontal, Building2 } from 'lucide-react';
 import { PropertyCard } from './PropertyCard';
 import type { AppProperty, PropertyCategory } from '@/lib/propertyfinder/types';
@@ -63,7 +64,7 @@ export function PropertiesClientView({ initialProperties }: PropertiesClientView
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Saadiyat, Yas, Al Reem, or Villa..."
-              className="w-full pl-11 pr-4 py-3 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] placeholder:text-white/40 transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] placeholder:text-white/40 transition-[border-color,box-shadow,background-color] duration-160 ease-out"
             />
           </div>
 
@@ -76,10 +77,10 @@ export function PropertiesClientView({ initialProperties }: PropertiesClientView
                   key={cat.value}
                   onClick={() => setActiveCategory(cat.value)}
                   className={cn(
-                    'px-4 py-2 rounded-full text-xs font-headline uppercase tracking-wider transition-all cursor-pointer',
+                    'px-4 py-2 rounded-full text-xs font-headline uppercase tracking-wider transition-[background-color,border-color,color,box-shadow] duration-160 ease-out cursor-pointer',
                     isActive
                       ? 'bg-[#C5A059] text-black font-bold shadow-lg shadow-[#C5A059]/20'
-                      : 'bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10'
+                      : 'bg-white/5 text-white/70 [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:bg-white/10 border border-white/10'
                   )}
                 >
                   {cat.label}
@@ -123,22 +124,31 @@ export function PropertiesClientView({ initialProperties }: PropertiesClientView
           ))}
         </div>
       ) : (
-        <div className="py-20 text-center double-bezel-outer space-y-4">
-          <Building2 className="w-12 h-12 text-[#C5A059]/50 mx-auto" />
-          <h3 className="text-xl font-headline font-bold text-white">No Properties Matched Your Criteria</h3>
-          <p className="text-xs text-white/60 max-w-sm mx-auto">
-            Try adjusting your search keywords or switching category filters.
-          </p>
-          <button
-            onClick={() => {
-              setSearchQuery('');
-              setActiveCategory('All');
-            }}
-            className="px-6 py-2.5 rounded-full bg-[#C5A059] text-black font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors cursor-pointer"
+        <AnimatePresence mode="wait">
+          <motion.div
+            key="empty-state"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] as const }}
+            className="py-20 text-center double-bezel-outer space-y-4"
           >
-            Reset All Filters
-          </button>
-        </div>
+            <Building2 className="w-12 h-12 text-[#C5A059]/50 mx-auto" />
+            <h3 className="text-xl font-headline font-bold text-white">No Properties Matched Your Criteria</h3>
+            <p className="text-xs text-white/60 max-w-sm mx-auto">
+              Try adjusting your search keywords or switching category filters.
+            </p>
+            <button
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('All');
+              }}
+              className="px-6 py-2.5 rounded-full bg-[#C5A059] text-black font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors cursor-pointer"
+            >
+              Reset All Filters
+            </button>
+          </motion.div>
+        </AnimatePresence>
       )}
 
     </div>

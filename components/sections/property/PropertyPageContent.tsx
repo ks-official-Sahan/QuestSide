@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import { AppProperty } from "@/lib/propertyfinder/types";
 import { Button } from "@/components/ui/Button";
 import {
@@ -94,19 +95,29 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
         {/* Left Column: Gallery Frame (7 Cols) */}
         <div className="lg:col-span-7 space-y-4">
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl double-bezel-outer bg-white/5">
-            <Image
-              src={activeImage}
-              alt={property.title}
-              width={1600}
-              height={1000}
-              className="object-cover w-full h-full transition-all duration-500"
-              priority
-            />
-            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#C5A059]/40 text-xs font-mono font-bold text-[#C5A059] uppercase tracking-wider">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeImage}
+                initial={{ opacity: 0.85, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.85, scale: 0.99 }}
+                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] as const }}
+                className="w-full h-full"
+              >
+                <Image
+                  src={activeImage}
+                  alt={property.title}
+                  fill
+                  className="object-cover w-full h-full"
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#C5A059]/40 text-xs font-mono font-bold text-[#C5A059] uppercase tracking-wider z-10">
               {property.status || property.category}
             </div>
             {property.reference_number && (
-              <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-mono text-white/80">
+              <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-mono text-white/80 z-10">
                 REF: {property.reference_number}
               </div>
             )}
@@ -119,8 +130,8 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
                 <button
                   key={idx}
                   onClick={() => setActiveImage(img)}
-                  className={`relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                    activeImage === img ? "border-[#C5A059] scale-105" : "border-white/10 opacity-60 hover:opacity-100"
+                  className={`relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border-2 transition-[border-color,opacity,transform] duration-160 ease-out cursor-pointer ${
+                    activeImage === img ? "border-[#C5A059] scale-105" : "border-white/10 opacity-60 [@media(hover:hover)]:hover:opacity-100"
                   }`}
                 >
                   <Image src={img} alt={`Gallery thumbnail ${idx + 1}`} fill className="object-cover" />

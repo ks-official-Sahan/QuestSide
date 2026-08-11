@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { COMPANY } from "@/lib/constants/company";
 import { Button } from "@/components/ui/Button";
 import { Phone, Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
@@ -118,8 +119,8 @@ export function ContactFormSection() {
             <div className="double-bezel-inner space-y-6">
               
               {submitted ? (
-                <div className="py-16 text-center space-y-4 animate-in fade-in duration-500">
-                  <CheckCircle2 className="w-16 h-16 text-[#C5A059] mx-auto transition-transform duration-500 scale-100" />
+                <div className="py-16 text-center space-y-4 animate-in fade-in duration-200 ease-out">
+                  <CheckCircle2 className="w-16 h-16 text-[#C5A059] mx-auto transition-transform duration-300 ease-out scale-100" />
                   <h3 className="text-2xl font-headline font-bold text-white">Inquiry Received</h3>
                   <p className="text-white/70 text-sm max-w-md mx-auto">
                     Thank you. A senior QuestSide advisor will contact you within 15 minutes.
@@ -149,12 +150,20 @@ export function ContactFormSection() {
                     <p className="text-xs text-white/50">All communications are strictly confidential under UAE data privacy regulations.</p>
                   </div>
 
-                  {errorMessage && (
-                    <div className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 flex items-center gap-3 text-red-300 text-xs font-body">
-                      <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {errorMessage && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] as const }}
+                        className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 flex items-center gap-3 text-red-300 text-xs font-body"
+                      >
+                        <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
+                        <span>{errorMessage}</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -168,7 +177,7 @@ export function ContactFormSection() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Tariq Al-Mansoori"
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-[border-color,box-shadow,background-color] duration-160 ease-out"
                       />
                     </div>
 
@@ -183,7 +192,7 @@ export function ContactFormSection() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+971 50 000 0000"
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-[border-color,box-shadow,background-color] duration-160 ease-out"
                       />
                     </div>
                   </div>
@@ -200,7 +209,7 @@ export function ContactFormSection() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-[border-color,box-shadow,background-color] duration-160 ease-out"
                       />
                     </div>
 
@@ -212,7 +221,7 @@ export function ContactFormSection() {
                         id="inquiry-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all cursor-pointer"
+                        className="w-full px-4 py-3 rounded-xl bg-[#16181b] border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-[border-color,box-shadow,background-color] duration-160 ease-out cursor-pointer"
                       >
                         <option value="Property Management & Landlord SLA">Property Management & Landlord SLA</option>
                         <option value="Buying Luxury Property (Saadiyat / Yas)">Buying Luxury Property (Saadiyat / Yas)</option>
@@ -233,7 +242,7 @@ export function ContactFormSection() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your property goals, villa location, or management requirements..."
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-[border-color,box-shadow,background-color] duration-160 ease-out resize-none"
                     ></textarea>
                   </div>
 

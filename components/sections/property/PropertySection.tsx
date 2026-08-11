@@ -60,10 +60,10 @@ export function PropertySection({ initialProperties = [] }: PropertySectionProps
                 key={cat.value}
                 onClick={() => setActiveCategory(cat.value)}
                 className={cn(
-                  "px-4 py-2 rounded-full text-xs font-headline uppercase tracking-wider transition-all duration-200 cursor-pointer",
+                  "px-4 py-2 rounded-full text-xs font-headline uppercase tracking-wider transition-[background-color,color,box-shadow] duration-160 ease-out cursor-pointer",
                   isActive
                     ? "bg-[#C5A059] text-black font-bold shadow-lg shadow-[#C5A059]/20"
-                    : "text-white/70 hover:text-white hover:bg-white/10"
+                    : "text-white/70 [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:bg-white/10"
                 )}
               >
                 {cat.label}
@@ -84,7 +84,7 @@ export function PropertySection({ initialProperties = [] }: PropertySectionProps
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               >
                 <PropertyCard property={property} />
               </motion.div>
@@ -103,9 +103,9 @@ export function PropertySection({ initialProperties = [] }: PropertySectionProps
       {/* Bottom CTA */}
       <div className="mt-16 text-center">
         <Link href="/properties">
-          <Button size="lg" variant="primary" className="inline-flex items-center gap-3">
+          <Button size="lg" variant="primary" className="inline-flex items-center gap-3 group">
             <span>Explore All {initialProperties.length > 0 ? initialProperties.length : ""} Live Properties</span>
-            <span className="w-7 h-7 rounded-full bg-black/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+            <span className="w-7 h-7 rounded-full bg-black/20 flex items-center justify-center transition-transform duration-160 ease-out [@media(hover:hover)]:group-hover:translate-x-1">
               <ArrowRight className="w-3.5 h-3.5 text-black" />
             </span>
           </Button>

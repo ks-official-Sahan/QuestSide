@@ -48,13 +48,13 @@ export function TopNavBar() {
       <motion.nav
         variants={{
           visible: { y: 0 },
-          hidden: { y: "-250%" },
+          hidden: { y: "-200%" },
         }}
         animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+        transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
         data-navbar
         aria-label="Main navigation"
-        className="fixed w-full z-50 transition-all duration-300 top-10 md:top-11"
+        className="fixed w-full z-50 top-10 md:top-11"
       >
         <div className="flex items-center justify-between w-[94%] max-w-screen-2xl mx-auto relative gap-2">
 
@@ -65,19 +65,17 @@ export function TopNavBar() {
 
           {/* CENTER: Desktop Floating Liquid Glass Pill Navigation */}
           <div className="hidden lg:flex flex-none justify-center items-center z-[10]">
-            <motion.div
-              animate={{
-                padding: isScrolled ? "4px 8px" : "6px 12px",
-                boxShadow: isScrolled ? "0 4px 24px rgba(0,0,0,0.3)" : "0 4px 20px rgba(0,0,0,0.2)"
-              }}
-              className="flex items-center rounded-full liquid-glass backdrop-blur-2xl border border-white/20 dark:border-white/10 transition-all duration-300 shadow-2xl"
+            <div
+              className={`flex items-center rounded-full liquid-glass backdrop-blur-2xl border border-white/20 dark:border-white/10 transition-[padding,box-shadow,background-color] duration-200 ease-out ${
+                isScrolled ? "py-1 px-2 shadow-2xl bg-black/80" : "py-1.5 px-3 shadow-xl"
+              }`}
             >
               <NavItem href="/" className="px-3 xl:px-4">Home</NavItem>
               <NavItem href="/about" className="px-3 xl:px-4">About</NavItem>
               <NavItem href="/services" className="px-3 xl:px-4">Services</NavItem>
               <NavItem href="/properties" className="px-3 xl:px-4">Properties</NavItem>
               <NavItem href="/contact" className="px-3 xl:px-4">Contact</NavItem>
-            </motion.div>
+            </div>
           </div>
 
           {/* RIGHT: Actions */}

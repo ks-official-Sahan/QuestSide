@@ -90,7 +90,7 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
       // Center Emblem reveal
       tl.fromTo(
         centerLogoRef.current,
-        { opacity: 0, scale: 0.8 },
+        { opacity: 0, scale: 0.94 },
         { opacity: 1, scale: 1, ease: "power2.out" },
         0.55
       );
@@ -162,7 +162,10 @@ export function HeroScrollSequence({ content }: HeroScrollSequenceProps) {
         {/* Hero Content */}
         <div
           ref={heroContentRef}
-          className="relative z-10 w-full max-w-screen-2xl mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-12 flex flex-col justify-between h-full text-white"
+          className={cn(
+            "relative z-10 w-full max-w-screen-2xl mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-12 flex flex-col justify-between h-full text-white",
+            (prefersReducedMotion || isMobile) && "animate-in fade-in slide-in-from-bottom-3 duration-300 ease-out"
+          )}
         >
           <div className="max-w-4xl space-y-6">
             
