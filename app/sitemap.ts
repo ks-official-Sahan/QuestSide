@@ -43,5 +43,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.warn("[Sitemap] Failed to fetch property entries for sitemap", err);
   }
 
-  return [...staticEntries, ...serviceEntries, ...propertyEntries];
+  return [
+    ...staticEntries,
+    ...serviceEntries,
+    ...propertyEntries,
+    { url: `${baseUrl}/developer`, priority: 0.3 },
+  ];
 }

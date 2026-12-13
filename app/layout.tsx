@@ -129,7 +129,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://images.propertyfinder.ae" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="bg-[#050505] text-[#F5F5F0] antialiased min-h-screen flex flex-col font-sans selection:bg-[#C5A059] selection:text-black">
@@ -140,9 +140,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ThemeProvider>
-          <main id="main-content" className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col">
             {children}
-          </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

@@ -16,3 +16,5 @@ tsconfig.tsbuildinfo
 scratch/
 docs/
 plans/
+# Resized photos, made at build by scripts/resize-photos.mjs
+/public/w/

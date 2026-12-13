@@ -150,6 +150,7 @@ export async function Footer() {
             <Link href="/privacy-policy" className="hover:text-[#C5A059] transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-[#C5A059] transition-colors">Terms & Conditions</Link>
             <a href="/llms.txt" className="hover:text-[#C5A059] transition-colors">LLMs.txt</a>
+            <Link href="/developer" className="hover:text-[#C5A059] transition-colors">Find the developer</Link>
           </div>
         </div>
 

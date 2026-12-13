@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({
     <div className="pt-24 min-h-screen bg-[#050505] text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="py-20 px-4 md:px-8 max-w-screen-2xl mx-auto border-b border-white/10">
         <Link href="/services" className="inline-flex items-center gap-2 text-xs font-mono text-[#C5A059] mb-8 hover:underline">

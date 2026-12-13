@@ -83,13 +83,13 @@ export default async function PropertyDetailPage({
     description: property.description ?? property.title,
     url: `${COMPANY.contact.website}/properties/${slug}`,
     image: property.image_url ? [property.image_url] : [],
-    datePosted: property.pf_published_at ?? new Date().toISOString(),
+    datePosted: asOfIso ?? undefined,
     offers: {
       "@type": "Offer",
       price: property.price_aed || 0,
       priceCurrency: "AED",
       availability: "https://schema.org/InStock",
-      validFrom: property.pf_published_at ?? new Date().toISOString(),
+      validFrom: asOfIso ?? undefined,
     },
     itemOffered: {
       "@type": "SingleFamilyResidence",
@@ -114,7 +114,7 @@ export default async function PropertyDetailPage({
     <div className="min-h-screen bg-[#050505] text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(propertyJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(propertyJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <PropertyPageContent

@@ -5,7 +5,7 @@ import { Home, Building2, PhoneCall } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[85dvh] flex items-center justify-center px-4 md:px-8 py-24 bg-[#050505] text-white">
+    <main id="main-content" className="min-h-[85dvh] flex items-center justify-center px-4 md:px-8 py-24 bg-[#050505] text-white">
       <div className="max-w-2xl w-full text-center space-y-8">
         
         {/* Double-Bezel Squircle Outer Badge */}
@@ -47,6 +47,6 @@ export default function NotFound() {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 }
