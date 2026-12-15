@@ -35,7 +35,6 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
@@ -49,7 +48,8 @@ const nextConfig: NextConfig = {
               "img-src 'self' blob: data: https://images.unsplash.com https://res.cloudinary.com https://*.propertyfinder.ae https://*.pf-cdn.net",
               "media-src 'self' https://res.cloudinary.com",
               "connect-src 'self' https://api.propertyfinder.ae https://*.upstash.io",
-              "frame-ancestors 'none'",
+              // The portfolio (sahansachintha.com) shows this site in a click-to-load live preview.
+              "frame-ancestors 'self' https://sahansachintha.com https://sahansachintha.vercel.app https://sahansac.vercel.app https://sahans.vercel.app",
               "base-uri 'self'",
               "form-action 'self'",
             ].join("; "),
