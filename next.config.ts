@@ -12,8 +12,14 @@ const nextConfig: NextConfig = {
     // Hostinger's build sandbox blocks loopback TCP, so Turbopack's default child-process
     // loader workers can't connect (ECONNREFUSED). Worker threads need no socket. "force"
     // because Next falls back to child processes on Node >=24.13.1 (nodejs/node#65100, an
-    // fsevents teardown crash that only bites macOS), so it is forced on Linux alone.
-    turbopackPluginRuntimeStrategy: process.platform === "linux" ? "forceWorkerThreads" : undefined,
+    // fsevents teardown crash that only bites macOS), so it is forced on Linux alone. Not on
+    // Vercel or GitHub Actions: there worker threads intermittently hand one file to another
+    // file's loader (PostCSS on a .tsx: CssSyntaxError "Unknown word \"use client\""), and
+    // child processes work fine.
+    turbopackPluginRuntimeStrategy:
+      process.platform === "linux" && !process.env.VERCEL && !process.env.GITHUB_ACTIONS
+        ? "forceWorkerThreads"
+        : undefined,
   },
   images: {
     // Vercel's resizer is metered (its quota ran out and answered 402), so photos are resized at build.
