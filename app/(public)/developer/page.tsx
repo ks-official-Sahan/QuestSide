@@ -70,7 +70,7 @@ const jsonLd = [
     jobTitle: "Full-Stack Software Engineer",
     description: DESCRIPTION,
     url: PORTFOLIO,
-    image: "https://github.com/ks-official-sahan.png",
+    image: "https://sahansachintha.vercel.app/me/sahan-card.jpg",
     knowsAbout: [
       "Next.js",
       "React",
@@ -90,6 +90,7 @@ const jsonLd = [
       "https://x.com/SahanSubasingha",
       "https://sahansachintha.com",
       "https://www.sahansachintha.com",
+      "https://sahansac.vercel.app",
       PORTFOLIO,
     ],
   },
@@ -150,7 +151,7 @@ export default async function DeveloperPage() {
             and mobile products, from the first sketch to production.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button as="a" href={PORTFOLIO} {...EXT}>
+            <Button as="a" href={PORTFOLIO} {...EXT} rel="me noopener noreferrer">
               See my portfolio <ArrowUpRight className="w-4 h-4" aria-hidden />
             </Button>
             <Button as="a" href={CV} variant="outline" {...EXT}>
