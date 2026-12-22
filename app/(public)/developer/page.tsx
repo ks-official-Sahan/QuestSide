@@ -9,6 +9,7 @@ const BASE = COMPANY.contact.website;
 // sahansachintha.com is down; the .vercel.app address is the live portfolio.
 const PORTFOLIO = "https://sahansachintha.vercel.app";
 const CV = `${PORTFOLIO}/cv`;
+const CASE_STUDY = `${PORTFOLIO}/works/questside`;
 const GITHUB = "https://github.com/ks-official-sahan";
 const LINKEDIN = "https://www.linkedin.com/in/sahan-sachintha";
 const EMAIL = "mailto:ks.official.sahan@gmail.com";
@@ -16,7 +17,7 @@ const WHATSAPP = `https://wa.me/94768701148?text=${encodeURIComponent(
   `Hello Sahan. I want to contact you. I saw your portfolio from ${COMPANY.name}.`
 )}`;
 
-const TITLE = "Sahan Sachintha – Full-Stack Software Engineer";
+const TITLE = "QuestSide website developer: Sahan Sachintha";
 const DESCRIPTION = `Sahan Sachintha, the full-stack software engineer at Datalake Creative who built the ${COMPANY.name} website. Web and mobile products with Next.js, React Native (Expo) and TypeScript. Selected work, GitHub activity and contact.`;
 
 export const metadata: Metadata = {
@@ -88,9 +89,6 @@ const jsonLd = [
       GITHUB,
       LINKEDIN,
       "https://x.com/SahanSubasingha",
-      "https://sahansachintha.com",
-      "https://www.sahansachintha.com",
-      "https://sahansac.vercel.app",
       PORTFOLIO,
     ],
   },
@@ -156,6 +154,9 @@ export default async function DeveloperPage() {
             </Button>
             <Button as="a" href={CV} variant="outline" {...EXT}>
               Read my CV <ArrowUpRight className="w-4 h-4" aria-hidden />
+            </Button>
+            <Button as="a" href={CASE_STUDY} variant="outline" {...EXT}>
+              Read the case study <ArrowUpRight className="w-4 h-4" aria-hidden />
             </Button>
           </div>
         </div>
