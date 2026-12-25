@@ -238,6 +238,7 @@ export function ContactFormSection() {
                     </label>
                     <textarea
                       id="inquiry-message"
+                      maxLength={5000}
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}

@@ -34,6 +34,7 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
 
   const [activeImage, setActiveImage] = useState(images[0]);
   const [inquirySuccess, setInquirySuccess] = useState(false);
+  const [inquiryError, setInquiryError] = useState("");
   const [inquiryLoading, setInquiryLoading] = useState(false);
   const [inquiryForm, setInquiryForm] = useState({
     name: "",
@@ -46,7 +47,7 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
     e.preventDefault();
     setInquiryLoading(true);
     try {
-      await fetch("/api/inquiries", {
+      const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -59,9 +60,11 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
           source: "property",
         }),
       });
+      if (!res.ok) throw new Error(String(res.status));
+      setInquiryError("");
       setInquirySuccess(true);
     } catch {
-      setInquirySuccess(true);
+      setInquiryError("Your inquiry was not sent. Please try again.");
     } finally {
       setInquiryLoading(false);
     }
@@ -251,6 +254,7 @@ export function PropertyPageContent({ property }: PropertyPageContentProps) {
                     placeholder="Email Address *"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059]"
                   />
+                  {inquiryError ? <p role="alert" className="text-xs text-red-400">{inquiryError}</p> : null}
                   <Button type="submit" loading={inquiryLoading} size="md" className="w-full flex items-center justify-center gap-2">
                     <span>Submit Inquiry</span>
                     <Send className="w-3.5 h-3.5 text-black" />

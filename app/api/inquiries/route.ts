@@ -5,36 +5,24 @@
 //   - Homepage form         (source: "homepage")
 //   - Property detail page  (source: "property")
 //
-// Sends structured emails via Resend on success.
+// Sends one email via Resend. The email is the only copy of an inquiry, so any failure to
+// send it answers with an error and the visitor can try again.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { type NextRequest, NextResponse, after } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import {
+  MAX_BODY_BYTES,
+  PER_IP_LIMIT,
+  UNKNOWN_IP_LIMIT,
+  clientIp,
+  createRateLimiter,
+  parseInquiry,
+  type InquiryPayload,
+} from "@/lib/inquiries";
+import { readBody } from "@/lib/read-body";
 
-export interface InquiryPayload {
-  name: string;
-  email: string;
-  phone?: string;
-  message?: string;
-  service?: string;
-  inquiryType?: string;
-  propertyTitle?: string;
-  propertySlug?: string;
-  source?: "property" | "contact" | "homepage" | string;
-}
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validate(body: unknown): body is InquiryPayload {
-  if (typeof body !== "object" || body === null) return false;
-  const b = body as Record<string, unknown>;
-  return (
-    typeof b.name === "string" &&
-    b.name.trim().length > 0 &&
-    typeof b.email === "string" &&
-    EMAIL_REGEX.test(b.email)
-  );
-}
+const allow = createRateLimiter();
 
 function escapeHtml(unsafe: string): string {
   return unsafe
@@ -45,18 +33,6 @@ function escapeHtml(unsafe: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function getClientIp(req: NextRequest): string {
-  const forwardedFor = req.headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    return forwardedFor.split(",")[0].trim();
-  }
-  const realIp = req.headers.get("x-real-ip");
-  if (realIp) {
-    return realIp;
-  }
-  return "Unknown";
-}
-
 function buildSubject(inquiry: InquiryPayload): string {
   if (inquiry.propertyTitle)
     return `QuestSide Property Inquiry: ${inquiry.propertyTitle}`;
@@ -65,7 +41,7 @@ function buildSubject(inquiry: InquiryPayload): string {
   return `New QuestSide Inquiry from ${inquiry.name}`;
 }
 
-function buildHtml(inquiry: InquiryPayload, clientIp: string): string {
+function buildHtml(inquiry: InquiryPayload, ip: string): string {
   const serviceLabel = inquiry.service ?? inquiry.inquiryType ?? "General Inquiry";
 
   const safeName = escapeHtml(inquiry.name);
@@ -76,7 +52,7 @@ function buildHtml(inquiry: InquiryPayload, clientIp: string): string {
     ? escapeHtml(inquiry.propertyTitle)
     : null;
   const safeSource = escapeHtml(inquiry.source ?? "unknown");
-  const safeIp = escapeHtml(clientIp);
+  const safeIp = escapeHtml(ip);
   const safeMessage = escapeHtml(inquiry.message ?? "—").replace(/\n/g, "<br>");
 
   return `
@@ -98,48 +74,29 @@ function buildHtml(inquiry: InquiryPayload, clientIp: string): string {
   `;
 }
 
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 5;
-const ipRequestStore = new Map<string, { count: number; resetTime: number }>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const record = ipRequestStore.get(ip);
-  if (!record || now > record.resetTime) {
-    ipRequestStore.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-  record.count += 1;
-  return false;
-}
+const SEND_FAILED = { error: "Could not send your inquiry. Please try again." };
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const clientIp = getClientIp(req);
-  if (isRateLimited(clientIp)) {
-    return NextResponse.json(
-      { error: "Too many requests. Please wait a minute before submitting again." },
-      { status: 429 },
-    );
+  const ip = clientIp(req.headers);
+  if (!allow(ip ?? "unknown", ip ? PER_IP_LIMIT : UNKNOWN_IP_LIMIT)) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
   }
+
+  const raw = await readBody(req, MAX_BODY_BYTES);
+  if (raw === null) return NextResponse.json({ error: "Request is too large" }, { status: 413 });
 
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  if (!validate(body)) {
-    return NextResponse.json(
-      { error: "Name and a valid email address are required." },
-      { status: 422 },
-    );
-  }
-
-  const inquiry = body as InquiryPayload;
+  const parsed = parseInquiry(body);
+  if (parsed.kind === "invalid") return NextResponse.json({ error: parsed.error }, { status: 422 });
+  // Same answer as a real success, so the bot learns nothing.
+  if (parsed.kind === "bot") return NextResponse.json({ success: true, emailSent: true }, { status: 201 });
+  const { inquiry } = parsed;
   const inquiryId = `inq_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`;
 
   // PII Redacted log for audit compliance
@@ -154,8 +111,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn("[QuestSide Inquiries] RESEND_API_KEY not set — returning simulated success");
-    return NextResponse.json({ success: true, emailSent: false }, { status: 201 });
+    console.error("[QuestSide Inquiries] Not sent: RESEND_API_KEY is not set", { inquiryId });
+    return NextResponse.json({ error: "Email delivery is not configured" }, { status: 503 });
   }
 
   const rawRecipients = process.env.RESEND_RECIPIENT_EMAILS || "info@questside.ae";
@@ -179,29 +136,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       cc: ccEmails.length > 0 ? ccEmails : undefined,
       replyTo: inquiry.email,
       subject: buildSubject(inquiry),
-      html: buildHtml(inquiry, clientIp),
+      html: buildHtml(inquiry, ip ?? "Unknown"),
     });
 
     if (error) {
-      console.error("[QuestSide Inquiries] Resend error:", error);
-      return NextResponse.json(
-        { success: true, emailSent: false },
-        { status: 201 },
-      );
+      // Not error.message: Resend quotes email addresses in it.
+      console.error("[QuestSide Inquiries] Not sent:", { inquiryId, reason: error.name });
+      return NextResponse.json(SEND_FAILED, { status: 503 });
     }
 
-    after(() => {
-      console.log("[QuestSide Inquiries] Email sent successfully:", data?.id);
-    });
-    return NextResponse.json(
-      { success: true, emailSent: true },
-      { status: 201 },
-    );
+    console.log("[QuestSide Inquiries] Sent:", { inquiryId, emailId: data?.id });
+    return NextResponse.json({ success: true, emailSent: true }, { status: 201 });
   } catch (err) {
-    console.error("[QuestSide Inquiries] Unexpected error:", err);
-    return NextResponse.json(
-      { success: true, emailSent: false },
-      { status: 201 },
-    );
+    console.error("[QuestSide Inquiries] Not sent:", { inquiryId, reason: err instanceof Error ? err.name : "unknown" });
+    return NextResponse.json(SEND_FAILED, { status: 503 });
   }
 }
