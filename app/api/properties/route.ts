@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCachedAllListings } from "@/lib/propertyfinder/cache";
 
+const MAX_LIMIT = 100;
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category");
-    const query = searchParams.get("q")?.toLowerCase();
+    const query = searchParams.get("q")?.slice(0, 100).toLowerCase();
+    const asked = Number(searchParams.get("limit") ?? MAX_LIMIT);
+    const limit = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MAX_LIMIT) : MAX_LIMIT;
 
     let properties = await getCachedAllListings();
 
@@ -23,11 +27,11 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      count: properties.length,
-      properties,
-    });
+    const page = properties.slice(0, limit);
+    return NextResponse.json(
+      { success: true, count: page.length, total: properties.length, properties: page },
+      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600" } },
+    );
   } catch (error) {
     console.error("[API Properties GET] Error:", error);
     return NextResponse.json(

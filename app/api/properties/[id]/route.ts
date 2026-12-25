@@ -16,10 +16,10 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      property,
-    });
+    return NextResponse.json(
+      { success: true, property },
+      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600" } },
+    );
   } catch (error) {
     console.error("[API Property Detail GET] Error:", error);
     return NextResponse.json(
