@@ -34,19 +34,13 @@ async function fetchLocationsMap(
 
   for (let i = 0; i < unique.length; i += MAX_IDS_PER_REQUEST) {
     const chunk = unique.slice(i, i + MAX_IDS_PER_REQUEST);
-    try {
-      const data = await fetchLocations({
-        ids: chunk.map(String),
-        perPage: MAX_IDS_PER_REQUEST,
-        lang: "en",
-      });
-      for (const loc of data) result.set(loc.id, toAppLocation(loc));
-    } catch (err) {
-      console.error(
-        `[PF Locations] batch fetch failed for ${chunk.length} ids:`,
-        err instanceof Error ? err.message : err,
-      );
-    }
+    // A failure throws, so it is never stored in the "weeks" cache below.
+    const data = await fetchLocations({
+      ids: chunk.map(String),
+      perPage: MAX_IDS_PER_REQUEST,
+      lang: "en",
+    });
+    for (const loc of data) result.set(loc.id, toAppLocation(loc));
   }
 
   return result;

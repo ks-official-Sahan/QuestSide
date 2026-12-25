@@ -161,20 +161,8 @@ export async function fetchAllListings(
 }
 
 export async function fetchListingById(id: string): Promise<PFListing | null> {
-  try {
-    const page = await fetchListingsPage({ filterIds: id });
-    const listing = page.results[0] ?? null;
-    if (listing) {
-      return listing;
-    }
-  } catch (err) {
-    console.error(
-      `[PF Client] fetchListingsPage({ filterIds: ${id} }) failed:`,
-      err instanceof Error ? err.message : err,
-    );
-  }
-
-  return null;
+  const page = await fetchListingsPage({ filterIds: id });
+  return page.results[0] ?? null;
 }
 
 export interface PFFetchLocationsOptions {
