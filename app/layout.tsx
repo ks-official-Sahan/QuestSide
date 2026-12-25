@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: COMPANY.name,
     images: [
       {
-        url: '/images/logo.png',
+        url: '/og.png',
         width: 1200,
         height: 630,
         alt: 'QuestSide Real Estate Logo',
@@ -69,8 +69,8 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: '/icon.png',
+    apple: '/apple-icon.png',
   },
   verification: {
     google: 'mZRBzAevB794rOwUpQahdqyz_AQnBrWLDUBd0_uAbDY',
